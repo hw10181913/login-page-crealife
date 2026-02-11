@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - CREALIFE思创贯宇科技</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #3b82f6;
+            --accent: #06b6d4;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --gray-light: #94a3b8;
+            --gray-lighter: #cbd5e1;
+            --gray-lightest: #f1f5f9;
+            --white: #ffffff;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0f172a 100%);
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(37, 99, 235, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(6, 182, 212, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(37, 99, 235, 0.1) 0%, transparent 40%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(5deg); }
+            66% { transform: translate(-20px, 20px) rotate(-3deg); }
+        }
+
+        .login-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            box-shadow: var(--shadow-xl);
+            overflow: hidden;
+            animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .brand-section {
+            width: 45%;
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 50%, #0f172a 100%);
+            padding: 60px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-section::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .brand-section::after {
+            content: '';
+            position: absolute;
+            bottom: -150px;
+            left: -150px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .brand-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .brand-logo .icon {
+            width: 56px;
+            height: 56px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            backdrop-filter: blur(10px);
+        }
+
+        .brand-logo .text {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 1px;
+        }
+
+        .brand-title {
+            font-size: 36px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .brand-description {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .brand-features {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
+        }
+
+        .feature-item .icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .brand-footer {
+            position: relative;
+            z-index: 1;
+            margin-top: auto;
+        }
+
+        .brand-stats {
+            display: flex;
+            gap: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 5px;
+        }
+
+        .login-section {
+            width: 55%;
+            padding: 60px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-header {
+            margin-bottom: 40px;
+        }
+
+        .login-header h2 {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 12px;
+        }
+
+        .login-header p {
+            font-size: 15px;
+            color: var(--gray);
+        }
+
+        .login-header p a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .login-header p a:hover {
+            text-decoration: underline;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 16px 20px 16px 56px;
+            border: 2px solid var(--gray-lighter);
+            border-radius: 12px;
+            font-size: 15px;
+            color: var(--dark);
+            background: var(--gray-lightest);
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .input-wrapper input:focus {
+            border-color: var(--primary);
+            background: var(--white);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        .input-wrapper input::placeholder {
+            color: var(--gray-light);
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+            color: var(--gray);
+            transition: var(--transition);
+            pointer-events: none;
+        }
+
+        .input-wrapper input:focus + .input-icon {
+            color: var(--primary);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--gray);
+            font-size: 18px;
+            padding: 5px;
+            transition: var(--transition);
+        }
+
+        .password-toggle:hover {
+            color: var(--dark);
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .remember-me input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .forgot-password {
+            font-size: 14px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .forgot-password:hover {
+            color: var(--primary-dark);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 18px 32px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(37, 99, 235, 0.35);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .login-btn .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .login-btn.loading .spinner {
+            display: block;
+        }
+
+        .login-btn.loading .btn-text {
+            opacity: 0.7;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 30px 0;
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--gray-lighter);
+        }
+
+        .divider span {
+            padding: 0 20px;
+        }
+
+        .social-login {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .social-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            border: 2px solid var(--gray-lighter);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--white);
+            text-decoration: none;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .social-btn.wechat:hover {
+            border-color: #07c160;
+            background: rgba(7, 193, 96, 0.05);
+        }
+
+        .social-btn.wechat:hover svg {
+            color: #07c160;
+        }
+
+        .social-btn.qq:hover {
+            border-color: #12b7f5;
+            background: rgba(18, 183, 245, 0.05);
+        }
+
+        .social-btn.qq:hover svg {
+            color: #12b7f5;
+        }
+
+        .social-btn.weibo:hover {
+            border-color: #e6162d;
+            background: rgba(230, 22, 45, 0.05);
+        }
+
+        .social-btn.weibo:hover svg {
+            color: #e6162d;
+        }
+
+        .social-btn svg {
+            width: 24px;
+            height: 24px;
+            transition: var(--transition);
+        }
+
+        @media (max-width: 900px) {
+            .login-wrapper {
+                max-width: 480px;
+                flex-direction: column;
+            }
+
+            .brand-section {
+                width: 100%;
+                padding: 40px 30px;
+            }
+
+            .brand-title {
+                font-size: 28px;
+            }
+
+            .brand-features {
+                display: none;
+            }
+
+            .brand-stats {
+                justify-content: center;
+            }
+
+            .login-section {
+                width: 100%;
+                padding: 40px 30px;
+            }
+
+            .login-header h2 {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+
+            .login-wrapper {
+                border-radius: 20px;
+            }
+
+            .brand-section {
+                padding: 30px 25px;
+                border-radius: 20px 20px 0 0;
+            }
+
+            .login-section {
+                padding: 30px 25px;
+                border-radius: 0 0 20px 20px;
+            }
+
+            .social-btn {
+                width: 48px;
+                height: 48px;
+            }
+
+            .social-btn svg {
+                width: 20px;
+                height: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-wrapper">
+        <div class="brand-section">
+            <div class="brand-content">
+                <div class="brand-logo">
+                    <div class="icon">🏥</div>
+                    <div class="text">CREALIFE</div>
+                </div>
+                
+                <h1 class="brand-title">思创贯宇科技</h1>
+                <p class="brand-description">
+                    技术领先的医学智能影像及信息化解决方案提供商。自2000年成立以来，我们始终专注于为医疗机构提供世界前沿的医疗影像解决方案。
+                </p>
+                
+                <div class="brand-features">
+                    <div class="feature-item">
+                        <div class="icon">🧠</div>
+                        <span>AI智能影像处理平台</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon">🔬</div>
+                        <span>精准高效的介入影像解决方案</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon">📊</div>
+                        <span>智慧医疗全信息集成平台</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="brand-footer">
+                <div class="brand-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">7000+</div>
+                        <div class="stat-label">合作医院</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">25+</div>
+                        <div class="stat-label">年服务经验</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">🏆</div>
+                        <div class="stat-label">行业领先</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="login-section">
+            <div class="login-header">
+                <h2>欢迎回来</h2>
+                <p>还没有账号？<a href="#">立即注册</a></p>
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">用户名 / 邮箱</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="username" placeholder="请输入用户名或邮箱" required>
+                        <span class="input-icon">👤</span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">密码</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="password" placeholder="请输入密码" required>
+                        <span class="input-icon">🔒</span>
+                        <button type="button" class="password-toggle" onclick="togglePassword()">👁️</button>
+                    </div>
+                </div>
+                
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" id="remember">
+                        <span>记住我</span>
+                    </label>
+                    <a href="#" class="forgot-password">忘记密码？</a>
+                </div>
+                
+                <button type="submit" class="login-btn">
+                    <span class="btn-text">登 录</span>
+                    <div class="spinner"></div>
+                </button>
+            </form>
+            
+            <div class="divider">
+                <span>其他登录方式</span>
+            </div>
+            
+            <div class="social-login">
+                <a href="#" class="social-btn wechat" title="微信登录">
+                    <svg viewBox="0 0 24 24" fill="#07c160">
+                        <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 01.213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 00.167-.054l1.903-1.114a.864.864 0 01.717-.098 10.16 10.16 0 002.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4-6.348-8.686-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 01-1.162 1.178A1.17 1.17 0 014.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 01-1.162 1.178 1.17 1.17 0 01-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 01.598.082l1.584.926a.272.272 0 00.14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.325-1.233a.582.582 0 01.023-.283.492.492 0 01.433-.265c.135 0 .256.017.378.037 1.454.26 2.7.289 3.843.288 1.208 0 2.281-.067 2.281-.067.05-.002.1-.018.147-.047-.37-.54-.526-1.096-.526-1.728 0-2.666 2.166-4.836 4.833-4.836 2.667 0 4.833 2.17 4.833 4.836 0 .276-.048.55-.138.816-.034-.092-.074-.184-.12-.275-.25.01-.503.014-.756.014-1.78 0-4.083-1.958-5.307-4.15-.867-1.577-2.52-2.692-4.503-2.87zm-4.137 2.657c.535 0 .969.44.969.982a.976.976 0 01-.969.983.976.976 0 01-.969-.983c0-.542.434-.982.97-.982zm4.875 0c.535 0 .969.44.969.982a.976.976 0 01-.969.983.976.976 0 01-.969-.983c0-.542.434-.982.97-.982z"/>
+                    </svg>
+                </a>
+                <a href="#" class="social-btn qq" title="QQ登录">
+                    <svg viewBox="0 0 24 24" fill="#12b7f5">
+                        <path d="M20.667 14.606c-.667-.4-1.333-1-1.733-1.666-.733.2-1.6.333-2.667.333-2.533 0-4.267-1.133-4.267-2.8 0-2.133 2.133-3.533 4.267-3.533 1.067 0 1.933.133 2.667.333.4-.666 1.066-1.266 1.733-1.666C21.733 6.8 23 9.066 23 12c0 2.933-1.267 5.2-2.333 6.333v-3.727zm-6.8-11.2c-1.067 0-2 .133-2.8.4-.733-1.466-2.133-2.533-4.267-2.8H6.8C3.533 1 0 4.066 0 8.2c0 3.133 2.667 5.733 6.133 6.733 1 .267 2.067.4 3.2.4 3.133 0 5.8-1.533 6.934-3.866.533-1.133.8-2.333.8-3.6 0-3.4-2.667-5.733-6.133-5.733h.066c.133 0 .133-.066.133-.066 0-.067-.067-.066-.133-.066H10.4c-.133 0-.133.066-.133.066 0-.067 0-.066.067-.066.667 0 1.2.133 1.533.266.066 0 .133-.066.2-.066.067 0 .067-.066.133-.066.533 0 1 .133 1.267.266.067 0 .067-.066.133-.066.533 0 .933.133 1.2.266.067 0 .133-.066.133-.066.133 0 .133-.066.2-.066 2.133-.533 3.8-2 4.267-4.4.067-.267.067-.533.067-.8 0-1.733-.933-3.133-2.133-3.733z"/>
+                    </svg>
+                </a>
+                <a href="#" class="social-btn weibo" title="微博登录">
+                    <svg viewBox="0 0 24 24" fill="#e6162d">
+                        <path d="M10.098 20c-4.27 0-8.598-1.85-8.598-5.77 0-3.92 3.914-6.37 7.466-6.37 1.866 0 3.59.8 4.78 2.08-.576 1.59-.676 3.14-.276 4.49.67 2.24 2.58 3.8 5.06 3.8 1.12 0 2.17-.31 3.06-.83-.76-1.52-1.18-3.27-1.18-5.15 0-4.24 3.5-6.8 7.36-6.8 1.18 0 2.27.27 3.14.74-.04-.2-.04-.41-.04-.61 0-2.52 2.05-4.58 4.58-4.58 2.35 0 4.27 1.74 4.47 4.02.21.03.42.05.64.05 1.27 0 2.42.28 3.4.78-1.16 1.74-1.7 3.8-1.7 6.09 0 4.82 3.93 7.36 8.77 7.36 5.47 0 9.52-3.71 9.52-9.12 0-3.68-2.52-6.43-5.88-7.68-.2-1.15-.5-2.27-.9-3.34.68-.18 1.37-.27 2.06-.27 2.77 0 5.04 2.01 5.04 4.72 0 2.72-2.27 4.98-5.08 4.98-.4 0-.79-.03-1.18-.09 1.12 3.22 3.02 5.36 5.88 7.04-.36.76-.78 1.49-1.25 2.18-1.1 1.62-2.52 3.07-4.17 4.26-1.1.8-2.28 1.5-3.52 2.07-1.24.57-2.55 1-3.9 1.27-.87.18-1.75.28-2.63.3H10.1zm5.4-14.23c.92 0 1.67.72 1.67 1.6 0 .89-.75 1.6-1.67 1.6-.91 0-1.66-.71-1.66-1.6 0-.88.75-1.6 1.66-1.6zM6.56 8.37c.65 0 1.18.51 1.18 1.14 0 .63-.53 1.14-1.18 1.14-.64 0-1.17-.51-1.17-1.14 0-.63.53-1.14 1.17-1.14zm-2.8-3.5C2.2 5.48.93 6.82.93 8.65c0 2.27 1.7 4.4 4.13 5.32-.35-.68-.57-1.45-.57-2.26 0-2.35 1.73-4.45 4.12-4.87.15-.36.37-.7.64-1.01.03-.16.07-.31.11-.47H6.56c-.26 0-.5.04-.73.11-.58.17-1.1.49-1.52.92-.03.03-.06.07-.08.1-.32.34-.58.72-.76 1.14-.07.15-.12.3-.16.46h-.15c-.04 0-.08.01-.12.01zm1.36 6.07c.37 0 .67-.28.67-.63 0-.35-.3-.63-.67-.63-.37 0-.67.28-.67.63 0 .35.3.63.67.63zm2.8.15c1.44 0 2.62-1.1 2.62-2.45 0-1.35-1.18-2.45-2.62-2.45-1.44 0-2.62 1.1-2.62 2.45 0 1.35 1.18 2.45 2.62 2.45z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const toggleBtn = document.querySelector('.password-toggle');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleBtn.textContent = '🔒';
+            } else {
+                passwordInput.type = 'password';
+                toggleBtn.textContent = '👁️';
+            }
+        }
+        
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const remember = document.getElementById('remember').checked;
+            const btn = document.querySelector('.login-btn');
+            
+            if (!username || !password) {
+                showNotification('请填写完整的登录信息！', 'warning');
+                return;
+            }
+            
+            btn.classList.add('loading');
+            btn.querySelector('.btn-text').textContent = '登录中...';
+            
+            setTimeout(() => {
+                btn.classList.remove('loading');
+                btn.querySelector('.btn-text').textContent = '登 录';
+                showNotification('登录成功！欢迎回来，' + username, 'success');
+                console.log('登录信息:', { username, password, remember });
+            }, 2000);
+        });
+        
+        document.querySelectorAll('.social-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                showNotification('正在跳转到' + this.title + '授权登录...', 'info');
+            });
+        });
+        
+        document.querySelector('.forgot-password').addEventListener('click', function(e) {
+            e.preventDefault();
+            showNotification('请输入注册时使用的邮箱，我们将发送重置密码链接到您的邮箱。', 'info');
+        });
+        
+        document.querySelector('.login-header p a').addEventListener('click', function(e) {
+            e.preventDefault();
+            showNotification('正在跳转到注册页面...', 'info');
+        });
+        
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 30px;
+                right: 30px;
+                padding: 16px 24px;
+                background: ${type === 'success' ? '#10b981' : type === 'warning' ? '#f59e0b' : '#2563eb'};
+                color: white;
+                border-radius: 12px;
+                font-size: 14px;
+                font-weight: 500;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+                z-index: 10000;
+                animation: slideInRight 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                max-width: 350px;
+            `;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'fadeOut 0.3s ease forwards';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+        
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from {
+                    opacity: 0;
+                    transform: translateX(100px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+            }
+            
+            @keyframes fadeOut {
+                to {
+                    opacity: 0;
+                    transform: translateX(50px);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        console.log('🎉 CREALIFE思创贯宇科技登录页面加载完成！');
+        console.log('🏥 技术领先的医学智能影像及信息化解决方案提供商');
+    </script>
+</body>
+</html>
